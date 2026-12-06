@@ -68,6 +68,6 @@ module event_timer_top #(
     );
 
     assign cmp_cfg_we = cfg_we && !cfg_addr[ADDR_WIDTH];
-    assign status_clear = (cfg_we && cfg_addr[ADDR_WIDTH] && !cfg_addr[ADDR_WIDTH-1:0]) ? cfg_data[CHANNELS-1:0] : {CHANNELS{1'b0}};
+    assign status_clear = (cfg_we && cfg_addr[ADDR_WIDTH] && cfg_addr[ADDR_WIDTH-1:0] == 0) ? cfg_data[CHANNELS-1:0] : {CHANNELS{1'b0}};
 
 endmodule
