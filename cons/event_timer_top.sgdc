@@ -1,0 +1,24 @@
+
+# SpyGlass CDC Constraints
+# Design: event_timer_top
+
+current_design event_timer_top
+
+clock -name "event_timer_top.clk" \
+      -domain domain0 \
+      -period 10 \
+      -edge {0 5}
+
+reset -name "event_timer_top.arst_n" -value 0
+
+input -name "event_timer_top.timer_en" \
+      -clock "event_timer_top.clk"
+
+input -name "event_timer_top.cfg_we" \
+      -clock "event_timer_top.clk"
+
+input -name "event_timer_top.cfg_addr" \
+      -clock "event_timer_top.clk"
+
+input -name "event_timer_top.cfg_data" \
+      -clock "event_timer_top.clk"
