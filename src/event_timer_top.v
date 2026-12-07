@@ -26,13 +26,15 @@ module event_timer_top #(
         .rst_n(rst_n)
     );
 
+    wire [WIDTH-1:0] timer_next;
     timer_core #(
         .WIDTH(WIDTH)
     ) timer_core_inst (
         .clk(clk),
         .rst_n(rst_n),
         .timer_en(timer_en),
-        .timer_value(timer_value)
+        .timer_value(timer_value),
+        .timer_next(timer_next)
     );
 
     wire cmp_cfg_we;
@@ -48,7 +50,7 @@ module event_timer_top #(
         .cfg_data(cfg_data),
 
         .timer_en(timer_en),
-        .timer_value(timer_value),
+        .timer_next(timer_next),
 
         .match_pulse(match_pulse)
     );

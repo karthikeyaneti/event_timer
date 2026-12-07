@@ -4,7 +4,8 @@ module timer_core #(
     input wire clk,
     input wire rst_n,
     input wire timer_en,
-    output reg [WIDTH-1:0] timer_value
+    output reg [WIDTH-1:0] timer_value,
+    output wire [WIDTH-1:0] timer_next
 );
 
     always @(posedge clk or negedge rst_n) begin
@@ -14,5 +15,7 @@ module timer_core #(
             timer_value <= timer_value + 1'b1;
         end
     end
+
+    assign timer_next = timer_value + 1'b1;
 
 endmodule

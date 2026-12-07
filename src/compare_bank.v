@@ -13,7 +13,7 @@ module compare_bank #(
     input wire [WIDTH-1:0] cfg_data,
 
     input wire timer_en,
-    input wire [WIDTH-1:0] timer_value,
+    input wire [WIDTH-1:0] timer_next,
 
     output wire [CHANNELS-1:0] match_pulse
 );
@@ -40,7 +40,7 @@ module compare_bank #(
                 .cfg_data(cfg_data),
 
                 .timer_en(timer_en),
-                .timer_value(timer_value),
+                .timer_next(timer_next),
 
                 .match_pulse(match_pulse[i])
             );

@@ -9,17 +9,13 @@ module compare_channel #(
     input wire [WIDTH-1:0] cfg_data,
 
     input wire timer_en,
-    input wire [WIDTH-1:0] timer_value,
+    input wire [WIDTH-1:0] timer_next,
 
     output reg match_pulse
 );
 
     reg [WIDTH-1:0] compare_value;
     reg compare_valid;
-
-    wire [WIDTH-1:0] timer_next;
-
-    assign timer_next = timer_value + 1'b1;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
